@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: courierandlogistic
+
+  security:
+    jwt:
+      secret: ${JWT_SECRET_KEY:courier-and-logistic-default-jwt-secret-key-256-bit-minimum}
+      expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/courier_and_logistic?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+
+    show-sql: true
+    open-in-view: false
+
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
